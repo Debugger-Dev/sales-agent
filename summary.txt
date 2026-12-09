@@ -1,0 +1,62 @@
+We are building an AI-powered Retail Inventory and Pricing Multi-Agent System that analyzes retail data daily and recommends:
+- Which products need restock.
+- How much stock should be reordered.
+- How competitors are pricing similar products.
+- Whether our selling price should be adjusted.
+- Which decisions need manager approval.
+
+step-1
+retail data sources - 
+Products · Inventory · Sales · Competitors · Pricing
+
+step-2
+Data Loading & Validation
+
+step-3
+Supervisor Agent to coordinate workflow
+
+step-4 a
+Inventory Agent
+Stock · Demand · Reorder calculations
+Policy	            Value
+Demand forecast	    Trailing 14-day average
+Safety stock	    7 days
+Reorder point	    Lead-time demand + safety stock
+Maximum reorder 
+quantity	        1,000 units
+Zero demand	Manual  review flag
+
+
+average daily sale = sum of last 14 days/14
+so this is our daily demand forecast
+
+Lead time - how long it takes to deliver
+lead time demand = avg daily sale* lead time in days
+
+safety stock - 7 days of safety = avg daily demand * 7
+
+re-order point = lead time demand + safety stock
+
+re-order quantity = max(0,reorder point- inventory position)
+inventory position = available sotck + stock ordered - allocated stock
+assuming inventory position = current stock
+
+
+step -4 b
+Market Agent
+Competitor prices · Availability · Market position
+
+step-5
+Pricing Agent
+Combines inventory and market analysis to recommend prices
+
+step-6
+Guardrails
+Margin ≥ 15% · Price change ≤ 10% · Reorder quantity ≤ 1,000
+
+step-7
+Human approval
+approve/reject/modify
+
+step-8
+Generate report (we can add other agents for email or slack notification)

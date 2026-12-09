@@ -1,0 +1,6 @@
+sku,competitor_name,competitor_price,competitor_stock,observed_at
+SKU-004,Competitor_A,21500,IN_STOCK,2026-12-06T08:00:00
+SKU-005,Competitor_A,1750,IN_STOCK,2026-12-06T08:00:00
+SKU-006,Competitor_A,3100,OUT_OF_STOCK,2026-12-06T08:00:00
+SKU-007,Competitor_A,11500,IN_STOCK,2026-12-06T08:00:00
+SKU-008,Competitor_A,3600,IN_STOCK,2026-12-06T08:00:00
